@@ -1,0 +1,8 @@
+{
+    "name": "tsmhs/lms",
+    "require": {
+        "dompdf/dompdf": "^3.1",
+        "phpmailer/phpmailer": "^7.1",
+        "mpdf/mpdf": "^8.2" 
+    }
+}

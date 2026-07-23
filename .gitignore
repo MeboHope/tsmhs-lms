@@ -1,0 +1,27 @@
+# Dependencies
+vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Uploads (if sensitive)
+uploads/*
+!uploads/.gitkeep
+
+# Environment
+.env
+.env.local

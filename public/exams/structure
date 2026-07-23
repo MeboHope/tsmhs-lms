@@ -1,0 +1,19 @@
+TMSHS_LMS/
+├── public/
+│   └── exams/                     # NEW EXAM OFFICER FOLDER
+│       ├── dashboard.php          # Main Dashboard
+│       ├── add_exam.php           # Create Exams
+│       ├── manage_exams.php       # List/Update/Delete Exams
+│       ├── enter_results.php      # Enter Results
+│       ├── view_results.php       # View Results
+│       ├── generate_exam_card.php # Exam Card Generator
+│       └── student_portal.php     # Student Results Portal
+├── admin/
+│   └── addUser.php                # Updated with 'Exams' Role
+├── config/
+│   ├── settings.inc.php           # SMS & Email Config
+│   └── db_config.inc.php          # Database Connection
+└── includes/                      # Shared Files
+    ├── header.php
+    ├── footer.php
+    └── nav_exams.php              # Exams Navigation

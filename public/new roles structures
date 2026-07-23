@@ -1,0 +1,23 @@
+/hod/
+  ├── dashboard.php (the one I provided earlier)
+  ├── assign_units.php
+  ├── instructors.php
+  └── students.php
+
+/exams/
+  ├── dashboard.php
+  ├── schedule.php
+  ├── results.php
+  └── transcripts.php
+
+/accounts/
+  ├── dashboard.php
+  ├── payments.php
+  ├── fee_structure.php
+  └── reports.php
+
+/librarian/
+  ├── dashboard.php
+  ├── catalog.php
+  ├── circulation.php
+  └── digital.php

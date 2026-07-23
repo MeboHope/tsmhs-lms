@@ -1,0 +1,101 @@
+// Validate file type
+$allowedTypes = ['video/mp4', 'video/webm', 'video/quicktime'];
+$fileType = $_FILES['video']['type'];
+if (!in_array($fileType, $allowedTypes)) {
+    die("Invalid file type");
+}
+
+// Rename file to prevent directory traversal
+$newFileName = uniqid() . '.' . pathinfo($_FILES['video']['name'], PATHINFO_EXTENSION);
+move_uploaded_file($_FILES['video']['tmp_name'], "uploads/videos/" . $newFileName);
+
+
+1. Admin:
+   - Manages users, departments, programmes
+   - Sets up semesters
+   - Is "super admin" of the platform
+
+2. HoD (Head of Department):
+   - Assigns instructors to teach specific units in current semester
+   - Uses: instructor_allocations → unit_offerings
+
+3. System:
+   - Automatically creates LMS courses when a unit is assigned
+   - Triggers: trg_create_course_after_offering
+
+4. Students:
+   - View available units per semester
+   - Register for units online
+   - See only those they’ve enrolled in under “My Units”
+
+5. Instructors:
+   - Add content, quizzes, grades after being assigned
+
+   1. HOD logs in → goes to /hod/assign_instructors.php
+   - Selects: Semester, Unit, Instructor
+   - Saves → inserts into `unit_offerings`
+
+2. Trigger fires → creates `courses` from each offering
+
+3. Student goes to /student/unit_registration.php
+   - Sees list of available `unit_offerings` (with instructor, semester)
+   - Registers → adds to `registrations`
+
+4. Later, background script or trigger:
+   - For each `registration` where `course` exists → add to `enrollments`
+
+   Role Responsibilities
+Admin   
+• Create/update users (staff, students)
+• Manage system settings, departments, programmes
+• No direct involvement in unit assignment
+• Can override if needed
+
+| HoD |
+| | ✅ Assign instructors to teach units in current semester
+| | ✅ Review which units are offered
+| | ✅ Cannot change past assignments without audit trail |
+
+| Instructor |
+| | • See assigned units
+| | • Upload materials, create quizzes
+| | • Grade students |
+
+| Student |
+| | • Register for units (via registrations)
+| | • Once course is live, access via enrollments
+| | • Track progress |
+
+//student/unit_registration
+
+Student enters:                          System does:
+┌─────────────────────┐                  ┌──────────────────────────┐
+│ Admission Number    │───► Looks up ───►│ students table           │
+│ Year of Study       │    programme     │ (programme_id, dept)     │
+│ Semester (Term)     │                  └────────────┬─────────────┘
+└─────────────────────┘                               │
+                                                      ▼
+                                        ┌──────────────────────────┐
+                                        │ curriculum table          │
+                                        │ (programme + year + term)│
+                                        └────────────┬─────────────┘
+                                                      │
+                                                      ▼
+                                        ┌──────────────────────────┐
+                                        │ unit_offerings table      │
+                                        │ (semester + programme)    │
+                                        │ + instructor info         │
+                                        │ + capacity                │
+                                        └────────────┬─────────────┘
+                                                      │
+                                                      ▼
+                                        ┌──────────────────────────┐
+                                        │ Display units + Register  │
+                                        └──────────────────────────┘
+
+
+Who Manages the Fees?
+Role    Core Responsibilities   What They Do in the System
+Accountant (Accounts)   Daily Transaction Driver    Creates fee structures, reviews & approves student payment receipts, registers offline payments (Cash/Cheque), and prints financial statements.
+Admin (admin)   Strategic Overseer  Audits overall collections, adjusts payment system settings, handles transaction overrides, and generates master reports.
+Student (student)   Payer   Views outstanding balance statements, makes simulated online payments, or uploads bank/M-Pesa deposit slips.
